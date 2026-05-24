@@ -11,7 +11,7 @@ import NavbarLayoutFloatingOverlay from '@/components/navbar/NavbarLayoutFloatin
 import PricingCardEight from '@/components/sections/pricing/PricingCardEight';
 import TestimonialCardTwo from '@/components/sections/testimonial/TestimonialCardTwo';
 import MetricSplitMediaAbout from '@/components/sections/about/MetricSplitMediaAbout';
-import { Play, Sparkles, Mic, Zap, Users } from "lucide-react";
+import { Sparkles, Mic } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -28,7 +28,7 @@ export default function LandingPage() {
         headingFontWeight="medium"
     >
       <ReactLenis root>
-        <div id="nav">
+        <div id="nav" data-section="nav">
           <NavbarLayoutFloatingOverlay
             navItems={[
               { name: "Features", id: "features" },
@@ -39,7 +39,7 @@ export default function LandingPage() {
           />
         </div>
 
-        <div id="hero">
+        <div id="hero" data-section="hero">
           <HeroOverlayTestimonial
             title="Bring Your Stories to Life with AI"
             description="Create professional cartoon videos with automated voice synthesis in minutes."
@@ -50,7 +50,7 @@ export default function LandingPage() {
           />
         </div>
 
-        <div id="about">
+        <div id="about" data-section="about">
           <MetricSplitMediaAbout
             title="AI-Powered Animation"
             description="Our proprietary engine transforms your text into expressive, voiced-over characters."
@@ -60,10 +60,11 @@ export default function LandingPage() {
             ]}
             mediaAnimation="slide-up"
             metricsAnimation="slide-up"
+            useInvertedBackground={false}
           />
         </div>
 
-        <div id="features">
+        <div id="features" data-section="features">
           <FeatureCardTwentyFive
             title="Core Capabilities"
             description="Everything you need to produce cinematic quality animation."
@@ -83,7 +84,7 @@ export default function LandingPage() {
           />
         </div>
 
-        <div id="metrics">
+        <div id="metrics" data-section="metrics">
           <MetricCardTwo
             title="Scale Your Output"
             description="Proven metrics for modern studios."
@@ -98,19 +99,20 @@ export default function LandingPage() {
           />
         </div>
 
-        <div id="testimonials">
+        <div id="testimonials" data-section="testimonials">
           <TestimonialCardTwo
             title="Creator Feedback"
             description="Join thousands of happy users."
             animationType="slide-up"
             textboxLayout="split"
+            useInvertedBackground={false}
             testimonials={[
               { id: "1", name: "Jordan P.", role: "Student", testimonial: "Saved me hundreds of hours." }
             ]}
           />
         </div>
 
-        <div id="pricing">
+        <div id="pricing" data-section="pricing">
           <PricingCardEight
             title="Flexible Plans"
             description="Tailored for individuals and agencies."
@@ -123,15 +125,18 @@ export default function LandingPage() {
           />
         </div>
 
-        <div id="contact">
+        <div id="contact" data-section="contact">
           <ContactSplit
+            tag="Contact Us"
             title="Ready to Animate?"
             description="Get in touch for custom enterprise solutions."
             buttonText="Get Started"
+            useInvertedBackground={false}
+            background={{ variant: "plain" }}
           />
         </div>
 
-        <div id="footer">
+        <div id="footer" data-section="footer">
           <FooterLogoEmphasis
             logoText="CartoonAI"
             columns={[
